@@ -27,7 +27,7 @@ router.get('/database-dump', (req, res) => {
       recipient: m.recipient,
       timestamp: m.timestamp,
       delivered: m.delivered,
-      ciphertextSample: m.payload && m.payload.ciphertextHex ? m.payload.ciphertextHex.slice(0, 32) + '... (AES-256-GCM)' : null,
+      ciphertextSample: m.payload && m.payload.ciphertextHex ? m.payload.ciphertextHex.slice(0, 512) + '... (AES-256-GCM)' : null,
       iv: m.payload ? m.payload.ivHex : null,
       ratchetPub: m.payload && m.payload.header ? m.payload.header.dhRatchetPubHex : null,
       counter: m.payload && m.payload.header ? m.payload.header.n : null,

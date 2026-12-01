@@ -159,7 +159,7 @@ Tests whether an eavesdropper or rogue server admin can extract plaintexts.
 ```bash
 npm run attack:sniff
 ```
-- **Finding:** Yields Shannon entropy of **7.989 bits/byte** (pure pseudorandom noise). **Zero plaintext bytes leaked**.
+- **Finding:** Yields aggregate Shannon entropy of **7.910 bits/byte** over all intercepted ciphertext bytes (26 packets, 2,330 bytes, measured 1 Dec 2026 with the fixed `attack:sniff` script, which now reports aggregate entropy — per-packet figures are lower because a single short chat message caps per-packet entropy). **Zero plaintext bytes leaked**.
 
 ### Attack 2: Ciphertext Bit-Flipping & Packet Replay
 Demonstrates AES-256-GCM tag verification and replay counter defense.

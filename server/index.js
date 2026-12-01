@@ -29,7 +29,7 @@ const io = new Server(server, {
   },
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(cors());
@@ -68,7 +68,7 @@ async function startServer() {
   await db.init();
   initializeSocket(io);
 
-  let currentPort = parseInt(process.env.PORT || 3000, 10);
+  let currentPort = parseInt(process.env.PORT || 3001, 10);
 
   function tryListen(port) {
     const onError = (err) => {

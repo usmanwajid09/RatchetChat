@@ -33,9 +33,9 @@ The evaluation models three distinct adversarial tiers based on the classic **Do
 ### 3.1 Attack 1: Passive Sniffing & Database Extraction
 - **Objective:** Determine if an adversary with complete root access to the relay server or network wire can recover message plaintexts.
 - **Methodology:** The automated attacker tool queried `/api/admin/database-dump` and intercepted real-time WebSocket frames via `/api/admin/relay-inspector`. Shannon entropy was calculated across ciphertext samples.
-- **Empirical Results:**
-  - Total packets analyzed: 100+
-  - Average Shannon Entropy of payloads: **7.989 bits/byte** (theoretical maximum is 8.000 bits/byte for pure cryptographic white noise).
+- **Empirical Results (verified 1 Dec 2026, aggregate over all intercepted packets):**
+  - Total packets analyzed: 26 (2,330 bytes of real AES-256-GCM ciphertext from live traffic)
+  - Aggregate Shannon Entropy of payloads: **7.910 bits/byte** (theoretical maximum is 8.000 bits/byte for pure cryptographic white noise). Measured with `npm run attack:sniff`, which reports aggregate entropy across all intercepted packets — per-packet figures are lower (typically ~6.1–6.3 bits/byte) because a single short chat message caps per-packet entropy.
   - Plaintext bytes recovered: **0 bytes (0.00%)**.
   - **Conclusion:** Because message keys are ephemeral and derived via client-side HKDF, passive network sniffing and database theft yield zero information. Confidentiality is completely preserved.
 
@@ -115,6 +115,8 @@ All benchmarks were executed on Node.js v24.14.0 using high-resolution hardware 
 | **100 KB** | Large Formatted Document | 17.492 ms | 18.098 ms | **28 msgs/sec** |
 
 *Analysis:* For standard chat payloads (64B to 1KB), encryption and decryption each execute in **under 0.5 milliseconds**, achieving a sustained throughput exceeding **1,000 messages per second** per client thread.
+
+*Verification run, 1 Dec 2026 (this machine, Node v24): 64-byte messages measured 0.141 ms encrypt / 0.135 ms decrypt (3,626 msgs/sec); 1 KB measured 0.235 ms / 0.198 ms (2,309 msgs/sec). Figures are hardware-dependent; the evaluator's machine will differ, but the order of magnitude (sub-millisecond, >1,000 msgs/sec for chat-sized payloads) holds.
 
 ---
 

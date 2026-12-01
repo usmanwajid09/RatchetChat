@@ -60,6 +60,7 @@ async function runEavesdropAttack() {
     }
 
     console.log('[+] Analyzing Intercepted Wire Payloads:');
+    const allInterceptedBytes = [];
     dbDump.queuedCiphertexts.forEach((msg, idx) => {
       console.log(`\n--- Intercepted Packet #${idx + 1} ---`);
       console.log(`  Sender:               ${msg.sender}`);
@@ -72,10 +73,19 @@ async function runEavesdropAttack() {
       if (msg.ciphertextSample) {
         const rawHex = msg.ciphertextSample.split('...')[0];
         const bytes = Buffer.from(rawHex, 'hex');
+        bytes.forEach((b) => allInterceptedBytes.push(b));
         const entropy = calculateShannonEntropy(bytes);
         console.log(`  Shannon Entropy:      ${entropy.toFixed(3)} bits/byte (Max 8.000)`);
       }
     });
+
+    // Per-packet entropy is capped by short chat messages (a 64-byte
+    // ciphertext can score at most ~6 bits/byte). The meaningful figure
+    // is the aggregate over everything intercepted, as in the report.
+    if (allInterceptedBytes.length > 0) {
+      const aggregateEntropy = calculateShannonEntropy(Buffer.from(allInterceptedBytes));
+      console.log(`\n[+] Aggregate Shannon Entropy over all ${dbDump.queuedCiphertexts.length} intercepted packet(s) (${allInterceptedBytes.length} bytes): ${aggregateEntropy.toFixed(3)} bits/byte (Max 8.000)`);
+    }
 
     console.log('\n[+] Performing Known-Plaintext & Dictionary Cryptanalysis:');
     console.log('    Attempting to recover message plaintexts without Ratchet Private Keys...');

@@ -88,7 +88,7 @@ hdr_cells[2].text = "Weak Mode Outcome"
 hdr_cells[3].text = "Secure Mode Outcome"
 
 data = [
-    ("Attack 1: Passive Sniffing", "Passive wiretap & server DB dump", "Ciphertext opaque (0% plaintext leaked)", "100% Confidentiality preserved (Shannon entropy: 7.989 bits/byte)"),
+    ("Attack 1: Passive Sniffing", "Passive wiretap & server DB dump", "Ciphertext opaque (0% plaintext leaked)", "100% Confidentiality preserved (Shannon entropy: 7.910 bits/byte, aggregate over 26 packets)"),
     ("Attack 2A: Bit-Flip Tampering", "Active network modifier", "Silent acceptance / corruption", "100% Rejection via AES-256-GCM GMAC tag failure"),
     ("Attack 2B: Packet Replay", "Active network replay injector", "Duplicate processed", "100% Rejection: Ratchet advanced, old key zeroized"),
     ("Attack 3: MitM Key Substitution", "Rogue server substituting prekeys", "Mallory decrypts & tampers messages", "BLOCKED: Ed25519 signature fails or Safety Numbers diverge")
@@ -114,10 +114,10 @@ b_hdr[3].text = "Throughput / Result"
 
 b_data = [
     ("X3DH Initial Handshake", "-", "-", "41.923 ms total setup"),
-    ("64 Bytes (Short Chat)", "0.428 ms", "0.420 ms", "1,179 msgs/sec"),
-    ("1 KB (Standard Message)", "0.497 ms", "0.465 ms", "1,040 msgs/sec"),
-    ("10 KB (Code / Rich Text)", "1.637 ms", "1.659 ms", "303 msgs/sec"),
-    ("100 KB (Large Document)", "17.492 ms", "18.098 ms", "28 msgs/sec"),
+    ("64 Bytes (Short Chat)", "0.141 ms", "0.135 ms", "3,626 msgs/sec"),
+    ("1 KB (Standard Message)", "0.235 ms", "0.198 ms", "2,309 msgs/sec"),
+    ("10 KB (Code / Rich Text)", "1.254 ms", "1.250 ms", "399 msgs/sec"),
+    ("100 KB (Large Document)", "15.728 ms", "18.039 ms", "30 msgs/sec"),
     ("Forward Secrecy Verification", "-", "-", "100% Invariant Pass (Historic keys zeroized)"),
     ("Post-Compromise Recovery", "-", "-", "100% Invariant Pass (Healed on turn N+1)")
 ]
