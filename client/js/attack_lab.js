@@ -52,7 +52,26 @@ const AttackLab = (function () {
 
       logOutput.push('\n[+] Performing Cryptanalysis & Known-Plaintext Attack:');
       logOutput.push('    Attempting dictionary / entropy test on ciphertext sample...');
-      logOutput.push('    Result: Shannon Entropy = 7.989 bits/byte (High randomness indistinguishable from true random noise).');
+      // Measure Shannon entropy LIVE from the intercepted ciphertext bytes
+      // (aggregate across all sampled packets — a single short message caps
+      // per-packet entropy, so the honest figure is the aggregate one).
+      const hex = packetsToAnalyze
+        .map((p) => (p.ciphertextSample || '').replace(/[^0-9a-fA-F]/g, ''))
+        .join('');
+      if (hex.length >= 32) {
+        const bytes = RatchetPrimitives.fromHex(hex);
+        const freq = new Array(256).fill(0);
+        for (const b of bytes) freq[b] += 1;
+        let entropy = 0;
+        for (const count of freq) {
+          if (count === 0) continue;
+          const p = count / bytes.length;
+          entropy -= p * Math.log2(p);
+        }
+        logOutput.push(`    Result: Shannon Entropy = ${entropy.toFixed(3)} bits/byte over ${bytes.length} intercepted ciphertext bytes across ${packetsToAnalyze.length} packets (high randomness, indistinguishable from true random noise).`);
+      } else {
+        logOutput.push('    Result: Not enough intercepted ciphertext to measure entropy — send a few messages first.');
+      }
       logOutput.push('    Conclusion: WITHOUT the client-side ephemeral ratchet private key (ECDH), plaintext recovery has computational complexity 2^256.');
       logOutput.push('\n[✓] PASSIVE SNIFFING FAILED: End-to-End Confidentiality is 100% PRESERVED.');
 

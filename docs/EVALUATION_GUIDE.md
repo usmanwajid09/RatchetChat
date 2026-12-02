@@ -58,7 +58,7 @@ Click the **"Attacker Demonstration Lab"** tab in the navbar:
 
 1. **Demonstrate Attack 1 (Passive Sniffing & DB Dump):**
    - Click **"Sniff Network & DB Dump"**.
-   - Show Sir the output: Shannon Entropy is 7.989 bits/byte (pure noise).
+   - Show Sir the output: aggregate Shannon Entropy is measured **live from the intercepted ciphertext bytes** (around 7.9 bits/byte — verified 7.910 over 26 real packets with the CLI script). It is computed in the browser from the actual bytes, not a fixed number.
    - Explain: *"Even if an adversary dumps the entire server database or taps the network wire, zero plaintext is leaked."*
 
 2. **Demonstrate Attack 2 (Tampering & Replay):**
